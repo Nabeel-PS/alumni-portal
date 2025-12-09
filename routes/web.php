@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Log;
 Route::get('/mail-test', function () {
     try {
         Mail::raw('SMTP test body', function ($m) {
-            $m->to('youraddress@example.com')->subject('SMTP Test');
+            $m->to('nabeel@techsculp.io')->subject('SMTP Test');
         });
         return 'OK';
     } catch (\Throwable $e) {

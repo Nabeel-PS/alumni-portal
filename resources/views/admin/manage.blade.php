@@ -30,7 +30,7 @@
                                             <th class="noExport">Image</th>
                                             <th>Email</th>
                                             <th>Phone</th>
-                                            <th>Profession</th>
+                                            {{-- <th>Profession</th> --}}
                                             <th>Year of Passing</th>
                                             <th>Status</th>
                                             <th class="noExport" style="width: 150px;">Action</th>
@@ -47,7 +47,7 @@
                                                     <td><img class="d-flex mr-3 rounded-circle" src="{{ asset('photos/'.explode(',', $user->photo)[0]) }}" alt="Generic placeholder image" height="36"></td>
                                                     <td>{{ $user->email }}</td>
                                                     <td>{{ $user->phone_no }}</td>
-                                                    <td>{{ $user->profession->profession ?? '' }}</td>
+                                                    {{-- <td>{{ $user->profession->profession ?? '' }}</td> --}}
                                                     <td>{{ $user->class_year }}</td>
                                                     <td>{{ $statuses[$user->status] }}</td>
                                                     <td>

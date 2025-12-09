@@ -3448,11 +3448,12 @@ border-radius: 10px;
 }
 .lab2
 {
-	    margin: 0 auto;
+	  /* font-weight: bold; */
+    margin: 0 auto;
     width: 100%;
     padding-top: 5px;
     font-size: 12px;
-    color: #ced4da;
+    color: #0c5aa7;
     text-align: center;
 
 

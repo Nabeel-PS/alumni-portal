@@ -148,6 +148,20 @@
                                     </div>
                                     <label class="lab2">Nationality </label>
                                 </div>
+                                                                <div class="col-md-4 mt-3">
+    <div class="">
+        <input type="text"  disabled name="gr_no" value="{{ $profile->gr_no }}" class="form-control form1" placeholder="Enter GR. No. (Optional)">
+    </div>
+    <label class="lab2">GR. No. (Optional )</label>
+</div>
+
+<!-- NEW FIELD: Contact Number with Country Code -->
+<div class="col-md-4 mt-3">
+    <div class="">
+        <input type="text"disabled name="contact_number" value="{{ $profile->contact_number }}" class="form-control form1" placeholder="Contact Number (with Country Code)">
+    </div>
+    <label class="lab2">Contact Number (with Country Code)</label>
+</div>
                                 <div class="col-md-4 mt-3">
                                     <div class="">
                                         <input type="text" name="phone_no"  disabled value="{{ $profile->phone_no }}" onblur="javascript:value=value.replace(/\D/g,'');" class="form-control form1" required="" placeholder="Phone Number">

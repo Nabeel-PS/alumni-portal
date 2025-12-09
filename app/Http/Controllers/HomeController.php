@@ -136,28 +136,54 @@ class HomeController extends Controller
         $profileData['status'] = 0;
 
         $profileUpdate = $profile->update($profileData);
-        $old_qualification_id= $profile->qualification()->pluck('id')->toArray();
-        $new_qualification_id = $request->qualification_id;
-        if(count($old_qualification_id)) {
-            $removed_qualification_id = array_diff($old_qualification_id, $new_qualification_id);
-            if ((count($old_qualification_id) || count($removed_qualification_id)) && count($removed_qualification_id)) {
-                $profile->qualification()->whereIn('id', $removed_qualification_id)->delete();
-            }
-        }
-        if(count($request->qualification)) {
-            foreach ($request->qualification as $key => $qualification) {
-                if ($request->qualification[$key] != '') {
-                    $profile->qualification()->updateOrCreate([
-                        'id' => $request->qualification_id[$key] ?? ''
-                    ],
-                        [
-                            'qualification' => $request->qualification[$key],
-                            'specialization' => $request->specialization[$key],
-                            'duration' => $request->duration[$key],
-                        ]);
-                }
-            }
-        }
+        // $old_qualification_id= $profile->qualification()->pluck('id')->toArray();
+        // $new_qualification_id = $request->qualification_id;
+        // if(count($old_qualification_id)) {
+        //     $removed_qualification_id = array_diff($old_qualification_id, $new_qualification_id);
+        //     if ((count($old_qualification_id) || count($removed_qualification_id)) && count($removed_qualification_id)) {
+        //         $profile->qualification()->whereIn('id', $removed_qualification_id)->delete();
+        //     }
+        // }
+        // if(count($request->qualification)) {
+        //     foreach ($request->qualification as $key => $qualification) {
+        //         if ($request->qualification[$key] != '') {
+        //             $profile->qualification()->updateOrCreate([
+        //                 'id' => $request->qualification_id[$key] ?? ''
+        //             ],
+        //                 [
+        //                     'qualification' => $request->qualification[$key],
+        //                     'specialization' => $request->specialization[$key],
+        //                     'duration' => $request->duration[$key],
+        //                 ]);
+        //         }
+        //     }
+        // }
+$old_qualification_id = $profile->qualification()->pluck('id')->toArray();
+
+// NEW FIX: ensure empty arrays instead of null
+$new_qualification_id = $request->qualification_id ?? [];
+$qualifications = $request->qualification ?? [];
+
+// Remove deleted qualifications
+$removed_qualification_id = array_diff($old_qualification_id, $new_qualification_id);
+if (count($removed_qualification_id)) {
+    $profile->qualification()->whereIn('id', $removed_qualification_id)->delete();
+}
+
+// Update or add qualifications
+foreach ($qualifications as $key => $qualification) {
+    if (!empty($qualification)) {
+        $profile->qualification()->updateOrCreate(
+            ['id' => $request->qualification_id[$key] ?? null],
+            [
+                'qualification' => $qualification,
+                'specialization' => $request->specialization[$key] ?? '',
+                'duration' => $request->duration[$key] ?? '',
+            ]
+        );
+    }
+}
+
         $profile->profession()->update([
             'profession' => $request->profession,
             'industry' => $request->industry,

@@ -63,6 +63,7 @@
                                 </form>
                             </div>
                         </div>
+                        
 
                     </div>
                 <form method="POST" name="regForm" action="{{ route('my.profile.update', $profile->id) }}" enctype="multipart/form-data">
@@ -106,7 +107,11 @@
                                                 <input disabled type="text" name="name" value="{{ $profile->name }}" class="form-control form1" required="" placeholder="Full Name">
                                                 {{--<span style="color: #00a2de;font-weight: 600;">FULL NAME</span>--}}
                                             </div>
-                                            <div class="col-md-6 text-right">
+                                            <div class="col-md-4 text-right">
+                                                                <a href="{{ route('my.profile.edit', encrypt($profile->id)) }}" class="btn  btn-primary ">Edit Profile</a>
+
+                                            </div>
+                                            <div class="col-md-2 text-right">
                                                 <span style="color: #00a2de;font-weight: 400;">Class of {{ $profile->class_year }}</span>`
                                             </div>
                                         </div>
@@ -174,11 +179,26 @@
                                     </div>
                                     <label class="lab2">Nationality</label>
                                 </div>
+                                          <div class="col-md-4 mt-3">
+    <div class="">
+        <input type="text" disabled name="gr_no" value="{{ $profile->gr_no }}" class="form-control form1" placeholder="Enter GR. No. (Optional)">
+    </div>
+    <label class="lab2">GR. No. (Optional )</label>
+</div>
+
+<!-- NEW FIELD: Contact Number with Country Code -->
+<div class="col-md-4 mt-3">
+    <div class="">
+        <input type="text" disabled name="contact_number" value="{{ $profile->contact_number }}" class="form-control form1" placeholder="Contact Number (with Country Code)">
+    </div>
+    <label class="lab2">Contact Number (with Country Code)</label>
+</div>
+
                                 <div class="col-md-4 mt-3">
                                     <div class="">
                                         <input disabled type="text" name="phone_no"  value="{{ $profile->phone_no }}" onblur="javascript:value=value.replace(/\D/g,'');" class="form-control form1" required="" placeholder="Phone Number">
                                     </div>
-                                    <label class="lab2">Phone Number</label>
+                                    <label class="lab2">Phone Numbers</label>
                                 </div>
                                 <div class="col-md-4 mt-3">
                                     <div class="">
@@ -438,32 +458,7 @@
             </div>
         </div>
 
-        <div class="row">
-            <div class="col-xl-12 col-md-6" style="background-color: #00a2de;">
-                <div class="directory-card">
-                    <div class="card-body text-center">
-                        <h5 class="mt-0 mb-1 text-white" style="font-size: 27px;font-weight: 600;">Indian School Salalah</h5>
-                        <p class="mb-0 text-white">P.O. Box, 2305, Salalah - 211</p>
-                        <p class="mb-0 text-white">Sultanate Of Oman.</p>
-                        <p class="mb-0 text-white"><b>Office:</b> +968 23235700 | <b>Email:</b> contactus@indianschoolsalalah.com</p>
-                        <p class="mb-0 text-white">For Registration Related Queries Please Contact </br> <strong class="text-white">Mr. Parvinder Singh</strong> on <strong class="text-white">+968 92601164</strong> (WhatsApp)</p>
-                        <hr style="border: 1px solid #fff;" />
-                        <p class="mb-0 text-white">Copyrights © <a href="#"><strong class="text-white">Indian School Salalah</strong></a>. Sultanate of Oman All rights reserved.<br/>
-                            <span class="font-size-12">Powered by: <u>Megastore</u></span><br />
-                            <span class="visitor-counts">
-                                    @php
-                                        //\DB::table('visitor_counts')->update(['count' => DB::raw('count+1')]);
-                                        echo \DB::table('visitor_counts')->select('count')->first()->count;
-                                    @endphp
-                                </span>
-                        </p>
-                    </div>
-
-                </div>
-            </div>
-
-
-        </div>
+         @include('layouts.footer')
         <!-- end row -->
 
     </div> <!-- container-fluid -->
